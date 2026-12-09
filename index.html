@@ -7,15 +7,15 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <title>Lan Feng · Generative Models &amp; World Models · EPFL</title>
-    <meta name="description" content="Lan Feng is a PhD candidate at EPFL working on generative models and world models for physical AI.">
+    <title>Lan Feng · Fast, Steerable Generative Models · EPFL</title>
+    <meta name="description" content="Lan Feng is a PhD candidate at EPFL who makes large generative models fast and steers them with rewards, toward real-time world models for physical AI.">
     <meta name="referrer" content="no-referrer-when-downgrade">
     <meta name="robots" content="all">
     <meta content="en_GB" property="og:locale">
     <meta content="website" property="og:type">
     <meta content="https://alan-lanfeng.github.io" property="og:url">
     <meta content="Lan Feng" property="og:title">
-    <meta content="PhD candidate at EPFL working on generative models and world models for physical AI." property="og:description">
+    <meta content="PhD candidate at EPFL making large generative models fast and steering them with rewards, toward real-time world models for physical AI." property="og:description">
 
     <meta content="https://alan-lanfeng.github.io/assets/media/social-card.jpg" property="og:image">
     <meta content="1200" property="og:image:width">
@@ -24,7 +24,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lan Feng">
-    <meta name="twitter:description" content="PhD candidate at EPFL working on generative models and world models for physical AI.">
+    <meta name="twitter:description" content="PhD candidate at EPFL making large generative models fast and steering them with rewards, toward real-time world models for physical AI.">
     <meta name="twitter:image" content="https://alan-lanfeng.github.io/assets/media/social-card.jpg">
     <meta name="twitter:image:alt" content="Video and image samples from PTD and RDM">
     <link rel="canonical" href="https://alan-lanfeng.github.io/">
@@ -41,7 +41,7 @@
             { "@type": "CollegeOrUniversity", "name": "ETH Zurich" },
             { "@type": "CollegeOrUniversity", "name": "Wuhan University" }
         ],
-        "knowsAbout": ["Generative models", "World models", "Physical AI", "Video generation", "Diffusion distillation"],
+        "knowsAbout": ["Generative models", "Diffusion distillation", "Few-step video generation", "Reward post-training", "World models", "Physical AI"],
         "email": "mailto:lan.feng@epfl.ch",
         "sameAs": [
             "https://scholar.google.com/citations?user=8-QJ-kkAAAAJ",
@@ -274,7 +274,7 @@
                             PhD Candidate · <a href="https://www.epfl.ch/labs/vita/">VITA Lab, EPFL</a>
                         </p>
                         <p class="abstract" style="margin-top: 0.8rem;">
-                            I work on <b>generative models</b> and <b>world models</b> for <b>physical AI</b>. Physical AI is limited by the cost of the experience it learns from, and my research lowers that cost. <a href="#rdm"><i>RDM</i></a> turns the four-step FLUX.2 [klein] into a one-step model that beats it on GenEval (0.826 vs 0.794). <a href="#ptd"><i>PTD</i></a>, from my NVIDIA internship, distills the 33B audio-video model MiniMax-H3 to four steps with LoRA alone, cutting sampling time for a five-second clip from 343 s to 31 s. On the data side, <a href="#tarot"><i>TAROT</i></a> chooses which data is worth training on.
+                            I make large generative models <b>fast</b> and <b>steer them with rewards</b>. <a href="#rdm"><i>RDM</i></a> turns the four-step FLUX.2 [klein] into a one-step generator that beats it on GenEval. <a href="#ptd"><i>PTD</i></a>, from my NVIDIA internship, distills the 33B audio-video model MiniMax-H3 to four steps with LoRA alone, and blinded raters prefer its videos to those from DMD-based distillation. <a href="#flowrdm"><i>FlowRDM</i></a> is the first unified framework for post-training flow models with rewards: one formulation covers image and video generators, the Cosmos3 world model and humanoid control. Next, I want to combine the two into <b>world models</b> for <b>physical AI</b> that run in real time and learn from rewards.
                             <br><br>
                             Advised by <a href="https://people.epfl.ch/alexandre.alahi">Prof. Alexandre Alahi</a>. Research intern at NVIDIA Research since June 2026. First or co-first author at ICLR 2026, ICML 2025 and ECCV 2024.
                         </p>
@@ -309,13 +309,16 @@
             I am a PhD candidate at EPFL, Switzerland, working with <a href="https://people.epfl.ch/alexandre.alahi">Prof. Alexandre Alahi</a> at the VITA Lab. Before EPFL I received my M.Sc. in Robotics, Systems and Control from ETH Zurich and B.E. in Navigation Engineering from Wuhan University.
         </p>
         <p class="text">
-            I have built synthetic training data for physical AI since before my PhD. For my master's thesis at the AIT Lab, ETH Zurich, with Prof. Otmar Hilliges and NVIDIA, I trained human-to-robot handover policies on synthetic hand-object motions (<a href="#synh2r"><i>SynH2R</i></a>). Earlier, with <a href="https://boleizhou.github.io/">Prof. Bolei Zhou</a> at UCLA, I worked on generative simulation for reinforcement learning.
+            I came to generative models from robotics and reinforcement learning. With <a href="https://boleizhou.github.io/">Prof. Bolei Zhou</a> at UCLA, I worked on generative simulation for reinforcement learning. For my master's thesis at the AIT Lab, ETH Zurich, with Prof. Otmar Hilliges and NVIDIA, I trained human-to-robot handover policies on synthetic hand-object motions (<a href="#synh2r"><i>SynH2R</i></a>). Early in my PhD I worked on training data: <a href="#tarot"><i>TAROT</i></a> (ICML 2025) selects it with optimal transport, and <a href="#rap"><i>RAP</i></a> (ICLR 2026) shows that policies can be trained on cheap 3D rasterizations instead of photorealistic renders. I have also worked on minute-scale human animation (<a href="#everanimate"><i>EverAnimate</i></a>, NeurIPS 2026) and on world models that let a robot plan toward goals given in language (<a href="#gwm"><i>Grounded World Model</i></a>).
         </p>
         <p class="text">
-            My current research makes generation itself cheap. <a href="#rdm"><i>RDM</i></a> trains one-step generators by matching feature distributions under frozen encoders, and turns the four-step FLUX.2 [klein] into a one-step model that beats its teacher. <a href="#ptd"><i>PTD</i></a>, from my internship at NVIDIA Research, distills the 33B audio-video model MiniMax-H3 into a four-step generator with LoRA alone; its videos are more diverse and more natural than those from DMD-style distillation, at matching motion quality. On the data side, <a href="#tarot"><i>TAROT</i></a> (ICML 2025) selects training data with optimal transport, and <a href="#rap"><i>RAP</i></a> (ICLR 2026) shows that policies can be trained on cheap 3D rasterizations instead of photorealistic renders. I have also worked on minute-scale human animation (<a href="#everanimate"><i>EverAnimate</i></a>, NeurIPS 2026) and on world models that let a robot plan toward goals given in language (<a href="#gwm"><i>Grounded World Model</i></a>).
+            On the speed side, <a href="#rdm"><i>RDM</i></a> trains one-step generators by matching feature distributions under frozen encoders, and turns the four-step FLUX.2 [klein] into a one-step model that beats its teacher. <a href="#ptd"><i>PTD</i></a>, from my internship at NVIDIA Research, distills the 33B audio-video model MiniMax-H3 into a four-step generator with LoRA alone; its videos are more diverse and more natural than those from DMD-style distillation, at matching motion quality.
         </p>
         <p class="text">
-            Next, I am combining these into world models that are fast enough for closed-loop training and that generate the situations a policy fails on. I am looking for a research internship in 2027, and I am open to collaborations on these topics.
+            On the reward side, <a href="#flowrdm"><i>FlowRDM</i></a>, from the same internship, samples several outputs for the same prompt or state, scores them, and lets the higher-reward ones guide the update in feature space. It works with rewards that give a score but no gradient, so the same update post-trains image and video generators, world models and robot policies. Post-trained on simulated videos alone, Cosmos3-Super rose from 65.5 to 67.8 on Physics-IQ Verified.
+        </p>
+        <p class="text">
+            The two sides fit together: a few-step model makes every sample cheap, so reward post-training can run at a scale that its many-step teacher cannot afford. Next, I want to use this to build world models for physical AI that run in real time and learn from rewards. I am looking for a research internship in 2027, and I am open to collaborations on these topics.
         </p>
     </div>
 
@@ -692,7 +695,7 @@
                 <span class="t-date">Jun 2026 — Mar 2027</span>
                 <div class="t-body">
                     <div class="t-title">Research Intern · <a href="https://www.nvidia.com/en-us/research/">NVIDIA Research</a></div>
-                    <div class="t-sub">ASPIRE group (Autonomous Systems and Physical AI Research), Zurich. Few-step video generation for world models (<a href="#ptd">PTD</a>). Full-time through Sep 2026, part-time since. Worked with Peter Karkus, Maximilian Igl, Yuxiao Chen, Boris Ivanovic and Marco Pavone.</div>
+                    <div class="t-sub">ASPIRE group (Autonomous Systems and Physical AI Research), Zurich. Few-step video generation for world models (<a href="#ptd">PTD</a>) and reward post-training for visual generation and embodied control (<a href="#flowrdm">FlowRDM</a>). Full-time through Sep 2026, part-time since. Worked with Peter Karkus, Maximilian Igl, Yuxiao Chen, Boris Ivanovic and Marco Pavone.</div>
                 </div>
             </li>
             <li>
@@ -731,7 +734,7 @@
                 <span class="t-date">May 2024 — now</span>
                 <div class="t-body">
                     <div class="t-title">PhD in Robotics, Control and Intelligent Systems · <a href="https://www.epfl.ch/en/">EPFL</a></div>
-                    <div class="t-sub">Thesis on <i>data selection &amp; curation for foundation models</i>. Advised by Prof. Alexandre Alahi.</div>
+                    <div class="t-sub">Thesis on <i>fast and steerable generative models and world models</i>. Advised by Prof. Alexandre Alahi.</div>
                 </div>
             </li>
             <li>
@@ -758,7 +761,7 @@
             The best way to reach me is by email at <a href="mailto:lan.feng@epfl.ch"><b>lan.feng@epfl.ch</b></a>. I am based in Zurich, Switzerland. I also use <a href="https://x.com/lanfeng491270">X/Twitter</a> and <a href="https://www.linkedin.com/in/lan-feng-alan">LinkedIn</a>.
         </p>
         <p class="text">
-            I am especially interested in collaborating on: <i>(i)</i> one- and few-step image and video generation, <i>(ii)</i> world models that generate training experience for physical AI, and <i>(iii)</i> choosing which data to generate and train on.
+            I am especially interested in collaborating on: <i>(i)</i> one- and few-step image and video generation, <i>(ii)</i> post-training generative models and robot policies with rewards, and <i>(iii)</i> world models for physical AI that run in real time.
         </p>
     </div>
 
@@ -766,7 +769,7 @@
     <footer>
         <div class="container">
             <p>
-                Last updated: October 2026. Website built on the <a href="https://shikun.io/projects/clarity">Clarity Template</a> by <a href="https://shikun.io/">Shikun Liu</a>.
+                Last updated: December 2026. Website built on the <a href="https://shikun.io/projects/clarity">Clarity Template</a> by <a href="https://shikun.io/">Shikun Liu</a>.
             </p>
         </div>
     </footer>
