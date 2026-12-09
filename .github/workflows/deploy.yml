@@ -15,10 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Upload and deploy are separate jobs. The deploy job starts a few seconds
+  # after the upload, which gives the artifact time to show up in the run's
+  # artifact list. As steps of one job, the deploy looked it up 0.3 s after the
+  # upload and often found none.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +33,13 @@ jobs:
         with:
           path: '.'
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
