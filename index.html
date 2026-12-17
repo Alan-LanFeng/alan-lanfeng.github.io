@@ -276,7 +276,7 @@
                         <p class="abstract" style="margin-top: 0.8rem;">
                             I make large generative models <b>fast</b> and <b>steer them with rewards</b>. <a href="#rdm"><i>RDM</i></a> turns the four-step FLUX.2 [klein] into a one-step generator that beats it on GenEval. <a href="#ptd"><i>PTD</i></a>, from my NVIDIA internship, distills the 33B audio-video model MiniMax-H3 to four steps with LoRA alone, and blinded raters prefer its videos to those from DMD-based distillation. <a href="#flowrdm"><i>FlowRDM</i></a> is the first unified framework for post-training flow models with rewards: one formulation covers image and video generators, the Cosmos3 world model and humanoid control. Next, I want to combine the two into <b>world models</b> for <b>physical AI</b> that run in real time and learn from rewards.
                             <br><br>
-                            Advised by <a href="https://people.epfl.ch/alexandre.alahi">Prof. Alexandre Alahi</a>. Research intern at NVIDIA Research since June 2026. First or co-first author at ICLR 2026, ICML 2025 and ECCV 2024.
+                            Advised by <a href="https://people.epfl.ch/alexandre.alahi">Prof. Alexandre Alahi</a>. Research intern at NVIDIA Research since June 2026. First or co-first author at ICLR 2027 (two papers), ICLR 2026, ICML 2025 and ECCV 2024.
                         </p>
                         <p class="availability">
                             <span class="avail-open">Open to research internships in 2027</span>
@@ -312,7 +312,7 @@
             I came to generative models from robotics and reinforcement learning. With <a href="https://boleizhou.github.io/">Prof. Bolei Zhou</a> at UCLA, I worked on generative simulation for reinforcement learning. For my master's thesis at the AIT Lab, ETH Zurich, with Prof. Otmar Hilliges and NVIDIA, I trained human-to-robot handover policies on synthetic hand-object motions (<a href="#synh2r"><i>SynH2R</i></a>). Early in my PhD I worked on training data: <a href="#tarot"><i>TAROT</i></a> (ICML 2025) selects it with optimal transport, and <a href="#rap"><i>RAP</i></a> (ICLR 2026) shows that policies can be trained on cheap 3D rasterizations instead of photorealistic renders. I have also worked on minute-scale human animation (<a href="#everanimate"><i>EverAnimate</i></a>, NeurIPS 2026) and on world models that let a robot plan toward goals given in language (<a href="#gwm"><i>Grounded World Model</i></a>).
         </p>
         <p class="text">
-            On the speed side, <a href="#rdm"><i>RDM</i></a> trains one-step generators by matching feature distributions under frozen encoders, and turns the four-step FLUX.2 [klein] into a one-step model that beats its teacher. <a href="#ptd"><i>PTD</i></a>, from my internship at NVIDIA Research, distills the 33B audio-video model MiniMax-H3 into a four-step generator with LoRA alone; its videos are more diverse and more natural than those from DMD-style distillation, at matching motion quality.
+            On the speed side, <a href="#rdm"><i>RDM</i></a> (ICLR 2027) trains one-step generators by matching feature distributions under frozen encoders, and turns the four-step FLUX.2 [klein] into a one-step model that beats its teacher. <a href="#ptd"><i>PTD</i></a> (ICLR 2027), from my internship at NVIDIA Research, distills the 33B audio-video model MiniMax-H3 into a four-step generator with LoRA alone; its videos are more diverse and more natural than those from DMD-style distillation, at matching motion quality.
         </p>
         <p class="text">
             On the reward side, <a href="#flowrdm"><i>FlowRDM</i></a>, from the same internship, samples several outputs for the same prompt or state, scores them, and lets the higher-reward ones guide the update in feature space. It works with rewards that give a score but no gradient, so the same update post-trains image and video generators, world models and robot policies. Post-trained on simulated videos alone, Cosmos3-Super rose from 65.5 to 67.8 on Physics-IQ Verified.
@@ -326,6 +326,7 @@
     <div class="container blog main gray" id="news">
         <h1>News</h1>
         <ul class="news-list">
+            <li><span class="news-date">Dec 2026</span>🎉 <a href="https://alan-lanfeng.github.io/rdm/"><i>RDM</i></a> and <a href="https://alan-lanfeng.github.io/PTD/"><i>PTD</i></a> accepted to ICLR 2027.</li>
             <li><span class="news-date">Nov 2026</span>🚀 Our <a href="#flowrdm"><i>FlowRDM</i></a> preprint with NVIDIA Research is out. The same reward-based update trains image and video generators, driving policies, and robot controllers. <a href="https://alan-lanfeng.github.io/FlowRDM-website/">Project</a> · <a href="https://alan-lanfeng.github.io/FlowRDM-website/assets/paper/FlowRDM_arxiv.pdf">PDF</a>.</li>
             <li><span class="news-date">Oct 2026</span>🚀 <a href="https://alan-lanfeng.github.io/PTD/"><i>PTD</i></a> is out: few-step video generation by parametric trajectory distillation, from my internship at NVIDIA Research. Four-step generation for the 33B audio-video MiniMax-H3, trained with LoRA alone. <a href="https://alan-lanfeng.github.io/PTD/">Project</a> · <a href="https://arxiv.org/abs/2610.11498">arXiv</a>.</li>
             <li><span class="news-date">Jul 2026</span>🚀 <a href="https://alan-lanfeng.github.io/rdm/"><i>RDM</i></a> is out: one-step visual generation by distribution matching, turning the four-step FLUX.2 [klein] into a one-step model. <a href="https://alan-lanfeng.github.io/rdm/">Project</a> · <a href="https://huggingface.co/spaces/epfl-vita/flux2-klein-1step-demo">Demo</a>.</li>
@@ -352,7 +353,7 @@
                     <a href="https://alan-lanfeng.github.io/FlowRDM-website/">Flow Model Post-Training as Representation Distribution Matching</a>
                 </div>
                 <div class="pub-authors"><span class="me">Lan Feng</span>, Peter Karkus, Maximilian Igl, Yuxiao Chen, Daniel Dauner, Alexander Naumann, Jef Packer, Wenhao Ding, Xiangyu Chen, Alexandre Alahi, Boris Ivanovic, Marco Pavone</div>
-                <div class="pub-venue">Preprint 2026 &nbsp;·&nbsp; w/ NVIDIA Research</div>
+                <div class="pub-venue">arXiv 2026 &nbsp;·&nbsp; w/ NVIDIA Research</div>
             </div>
             <a class="pub-media" href="https://alan-lanfeng.github.io/FlowRDM-website/" aria-label="View the FlowRDM project and experiments">
                 <video id="flowrdm-reel" data-src="assets/media/flowrdm-experiments.mp4" data-src-phone="assets/media/flowrdm-experiments-phone.mp4" poster="assets/media/flowrdm-domains.webp" data-poster="assets/media/flowrdm-domains.webp" data-poster-phone="assets/media/flowrdm-domains-phone.webp" muted loop playsinline preload="none" width="1280" height="640" aria-label="Wan2.2 video generation, two synchronized comparisons of real footage, base Cosmos3-Super and FlowRDM, and seven Unitree G1 motions."></video>
@@ -373,8 +374,9 @@
                 <p class="reel-caption">Wan2.2 video generation, two Cosmos3-Super predictions compared with real footage, and seven Unitree G1 motions.</p>
                 <div class="pub-tldr">FlowRDM samples several outputs for the same prompt or state, scores them, and uses higher-reward samples to guide the update in feature space. A vision-language judge preferred videos from the post-trained Wan2.2 model in 78% of 256 comparisons with the base model. Cosmos3-Super reached 67.8 on Physics-IQ Verified after post-training on simulated clips. For humanoid tracking, FlowRDM surpassed FPO++ and Gaussian PPO on all seven motions using 33% fewer environment steps.</div>
                 <div class="pub-links">
-                    <a href="https://alan-lanfeng.github.io/FlowRDM-website/assets/paper/FlowRDM_arxiv.pdf">PDF</a>
+                    <a href="https://arxiv.org/abs/2612.16508">arXiv</a>
                     <a href="https://alan-lanfeng.github.io/FlowRDM-website/">Project</a>
+                    <a href="https://github.com/vita-epfl/FlowRDM">Code</a>
                 </div>
             </div>
         </div>
@@ -386,7 +388,7 @@
                     <a href="https://alan-lanfeng.github.io/PTD/">Parametric Trajectory Distillation for Few-Step Video Generation</a>
                 </div>
                 <div class="pub-authors"><span class="me">Lan Feng</span>, Peter Karkus, Maximilian Igl, Julius Berner, Yuxiao Chen, Shuhan Tan, Alexandre Alahi, Boris Ivanovic, Marco Pavone</div>
-                <div class="pub-venue">arXiv 2026 &nbsp;·&nbsp; w/ NVIDIA Research</div>
+                <div class="pub-venue">ICLR 2027 &nbsp;·&nbsp; w/ NVIDIA Research</div>
             </div>
             <a class="pub-media" href="https://alan-lanfeng.github.io/PTD/" aria-label="PTD project page">
                 <video data-src="assets/media/ptd-reel.mp4" data-src-phone="assets/media/ptd-reel-phone.mp4" data-poster="assets/media/ptd-reel.jpg" data-poster-phone="assets/media/ptd-reel-phone.jpg" muted loop playsinline preload="none" width="1280" height="640" aria-label="Five four-step PTD clips from the blind study: a kayak at dawn, a horse cantering on a beach, a tennis serve, a hiker crossing a stream and a hand brushing tall grass"></video>
@@ -408,7 +410,7 @@
                     <a href="https://alan-lanfeng.github.io/rdm/">Representation Distribution Matching for One-Step Visual Generation</a>
                 </div>
                 <div class="pub-authors"><span class="me">Lan Feng</span>, Wuyang Li, Éloi Zablocki, Matthieu Cord, Alexandre Alahi</div>
-                <div class="pub-venue">arXiv 2026</div>
+                <div class="pub-venue">ICLR 2027</div>
             </div>
             <a class="pub-media" href="https://alan-lanfeng.github.io/rdm/" aria-label="RDM project page">
                 <img src="assets/media/rdm-wide.jpg" alt="A red sports car on a rainy neon street, generated by the four-step FLUX.2 [klein] teacher (left) and by the one-step RDM student (right)" loading="lazy" decoding="async" width="720" height="404">
